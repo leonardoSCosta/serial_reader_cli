@@ -9,7 +9,7 @@ void SerialPortReader::readSerial()
     if(logsSerial.isOpen())
     {
         QTextStream stream(&logsSerial);
-        stream << QString::fromLocal8Bit(data) << Qt::endl;
+        stream << "[" << QTime::currentTime().toString("hh:mm:ss:zzz") << "] " << QString::fromLocal8Bit(data) << Qt::endl;
     }
 }
 
