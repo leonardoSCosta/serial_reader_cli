@@ -4,12 +4,12 @@ void SerialPortReader::readSerial()
 {
     QByteArray data = serialPort->readAll();
     QTextStream console_out(stdout);
-    console_out << QString::fromLocal8Bit(data) << Qt::endl;
+    console_out << QString::fromLocal8Bit(data);
 
     if(logsSerial.isOpen())
     {
         QTextStream stream(&logsSerial);
-        stream << "[" << QTime::currentTime().toString("hh:mm:ss:zzz") << "] " << QString::fromLocal8Bit(data) << Qt::endl;
+        stream << "[" << QTime::currentTime().toString("hh:mm:ss:zzz") << "] " << QString::fromLocal8Bit(data);
     }
 }
 

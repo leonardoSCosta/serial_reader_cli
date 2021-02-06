@@ -20,7 +20,7 @@ void listBaudRates(QTextStream *console_out, const QVector<qint32> &validBaud);
 int main(int argc, char *argv[])
 {
     QCoreApplication a(argc, argv);
-    a.setApplicationVersion("1.1");
+    a.setApplicationVersion("1.2");
     a.setApplicationName("Serial Reader Logger - CLI");
 
     QCommandLineParser *parser = nullptr;
