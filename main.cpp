@@ -20,13 +20,13 @@ void listBaudRates(QTextStream *console_out, const QVector<qint32> &validBaud);
 int main(int argc, char *argv[])
 {
     QCoreApplication a(argc, argv);
-    a.setApplicationVersion("1.2");
+    a.setApplicationVersion("1.3");
     a.setApplicationName("Serial Reader Logger - CLI");
 
     QCommandLineParser *parser = nullptr;
     parser = new QCommandLineParser();
 
-    QVector<qint32> validBaud = {9600, 19200, 38400, 115200};
+    QVector<qint32> validBaud = {9600, 19200, 38400, 74880, 115200};
 
     QTextStream console_out(stdout);
 
