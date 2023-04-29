@@ -4,12 +4,26 @@ void SerialPortReader::readSerial()
 {
     QByteArray data = serialPort->readAll();
     QTextStream console_out(stdout);
-    console_out << QString::fromLocal8Bit(data);
+
+    for(unsigned char byte : qAsConst(data))
+    {
+        if((byte < 32 || byte > 126) && byte != '\n')
+        {
+//             console_out << QString("");
+            console_out << QString("%1").arg(byte & 0xFF, 2, 16);
+        }
+        else
+        {
+            console_out << QString(byte);
+        }
+    }
 
     if(logsSerial.isOpen())
     {
-        QTextStream stream(&logsSerial);
-        stream << "[" << QTime::currentTime().toString("hh:mm:ss:zzz") << "] " << QString::fromLocal8Bit(data);
+//         QTextStream stream(&logsSerial);
+//         stream << QString::fromLocal8Bit(data);
+        logsSerial.write(data);
+//        stream << "[" << QTime::currentTime().toString("hh:mm:ss:zzz") << "] " << QString::fromLocal8Bit(data);
     }
 }
 
